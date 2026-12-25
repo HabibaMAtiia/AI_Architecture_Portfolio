@@ -31,7 +31,7 @@ Session 1 mini project · Diagram source: [`diagrams/01-c1-context.drawio`](../d
 | Security | Prompt injection covered for chat and policy documents · tools read-only, scoped to the logged-in customer · secrets in a vault, TLS on every hop, encryption at rest |
 | Privacy (PDPL) | Data, backups and model endpoints in Saudi Arabia · identifiers masked in prompts and logs · consent enforced, opt-out within 24 h · chats and traces deleted after 90 days |
 | Evals | ≥ 90% faithfulness on a 120-question golden set (Saudi, Egyptian, English), zero wrong refund promises · recommendations beat best sellers offline · regression before every prompt or model change |
-| Cost | Under 6,000 SAR/month and 0.15 SAR per service chat, 0.30 per scent-advice chat · alerts at 80% · token cost logged per request |
+| Cost | Under 6,000 SAR/month and 0.15 SAR per service chat, 0.30 per scent-advice chat · alerts at 90% of the monthly cap and 80% of the per-chat caps · token cost logged per request |
 | Human oversight | Refunds and exceptions reach an agent with a summary · kill switch per recommendation slot · owner per model and prompt · audit log of handoffs |
 
 ## 4. Automated guardrail

@@ -102,7 +102,7 @@ The ranking decides trade-offs. When two attributes conflict, the higher one win
 | 2 | **Groundedness** | ≥ 90% faithfulness on the golden set. **Zero** answers that promise a return or refund the policy does not allow. | A wrong policy answer costs money and trust, and directly hurts G3. |
 | 3 | **Latency** | Recommendations: P95 ≤ 150 ms. Chat: first token P95 ≤ 2 s, full answer P95 ≤ 6 s. | Slow recommendations delay the whole page and hurt G1. |
 | 4 | **Availability** | Assistant: 99.5% per month. Recommendation slots always show something: best sellers if the service is down. | Fallbacks protect us during outages. Nothing protects us from being slow every day, so latency ranks higher. |
-| 5 | **Cost** | Monthly run cost ≤ **6,000 SAR** (under 0.4% of online revenue). AI cost ≤ **0.15 SAR per service chat** and **0.30 per scent-advice chat**. Alert at 80% of each. | Ranked below groundedness on purpose: context size (chunks, history) is set by evaluation results, not trimmed to save tokens. The per-chat cap is an anomaly alarm (a prompt that grew, a loop), not a quality limit. |
+| 5 | **Cost** | Monthly run cost ≤ **6,000 SAR** (under 0.4% of online revenue). AI cost ≤ **0.15 SAR per service chat** and **0.30 per scent-advice chat**. Alert at 90% of the monthly cap and 80% of each per-chat cap. The monthly alert sits just above the 5,300 midpoint, so a normal month does not trigger it. | Ranked below groundedness on purpose: context size (chunks, history) is set by evaluation results, not trimmed to save tokens. The per-chat cap is an anomaly alarm (a prompt that grew, a loop), not a quality limit. |
 | 6 | **Scalability** | Handle the ×8 seasonal peak (~40 RPS) without redesign. | Peaks are known in advance (Ramadan, Eid, National Day), so capacity can be added before them. |
 | 7 | **Business control and explainability** | Marketing can pin or exclude products. Every recommendation is logged with its reason. | Important, but it does not block launch. |
 | 8 | **Evolution** | Switch LLM provider through configuration, with no code change. | Delivered through the LLM gateway. |
@@ -134,7 +134,7 @@ The 6,000 SAR monthly cap is the **production run cost of the AI platform only**
 
 **Sanity check:** online revenue is about 150 orders × 350 SAR × 30 days ≈ 1.6M SAR per month. A 6,000 SAR cap is under 0.4% of that, or about 1.3 SAR per order. 
 
-**Token estimate:** about 3,000 tokens per turn at ~6.75 SAR per million gives ~0.08 SAR for a 4-turn service chat and ~0.24 SAR for a 12-turn scent-advice chat, or ~1,750 SAR a month for 12,000 chats. With infrastructure at ~2,100–5,000 SAR, the monthly forecast is ~3,900–6,700 SAR, midpoint ~5,300. The upper end exceeds the cap, so the token price and the chat mix must be confirmed before launch. If the forecast stays high, shorter answers and prompt caching come first; retrieval depth is reduced only if the evaluation score holds.
+**Token estimate:** about 3,000 tokens per turn at ~6.75 SAR per million gives ~0.08 SAR for a 4-turn service chat and ~0.24 SAR for a 12-turn scent-advice chat, or ~1,750 SAR a month for 12,000 chats. With infrastructure at ~2,100–5,000 SAR, the monthly forecast is ~3,900–6,700 SAR, midpoint ~5,300. The upper end exceeds the cap, so hosting prices, the token price and the chat mix must be confirmed before launch. Hosting causes most of the spread. If the forecast stays high, shorter answers and prompt caching come first; retrieval depth is reduced only if the evaluation score holds.
 
 ## 7. Architecture principles
 
@@ -168,7 +168,7 @@ A principle is a rule a design can be checked against. Each one links to a goal 
 | Reading another customer's data | "Show me order RW-1050" | `customer_id` comes from the session, so the tool can only see that customer's orders | A stolen session, handled by the store's login controls |
 | Personal data leaking to models or logs | A customer types a card number | Masking before storage and before every model call; in-Kingdom endpoints; masked logs | Names and addresses in free text can be missed, which is why endpoints stay in-Kingdom |
 | A false promise | "Your refund is approved" | Output check blocks refund promises; the chat goes to an agent | Unusual wording, caught by the weekly review |
-| Running up the bill | A script sending thousands of messages | Rate limit per customer, 40-turn cap per chat, token cap per reply, alert at 80% of budget | Short bursts below the limits |
+| Running up the bill | A script sending thousands of messages | Rate limit per customer, 40-turn cap per chat, token cap per reply, alert at 90% of budget | Short bursts below the limits |
 
 ### PDPL controls
 
@@ -269,7 +269,7 @@ Recommendations have their own gate: on the most recent month of orders, held ou
 | Watch | Tool | Alert |
 |---|---|---|
 | Latency, errors, failovers | Grafana | P95 first token over 2 s for 10 minutes; any failover |
-| Token cost per chat | Langfuse, self-hosted in-Kingdom | 80% of either cap |
+| Token cost per chat | Langfuse, self-hosted in-Kingdom | 90% of the monthly cap; 80% of either per-chat cap |
 | Handoff rate, "I don't know" rate, thumbs down, replies blocked by the output check | Langfuse | More than 5 points above the four-week average |
 | Take-rate and click-through | Store analytics | Two weeks below the best-seller baseline |
 
