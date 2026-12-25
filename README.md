@@ -6,7 +6,7 @@ This portfolio designs the AI platform that helps with that, for Rawaj, a fictio
 
 ![C1 system context](diagrams/01-c1-context.png)
 
-**Short on time?** Watch the [demo video](https://drive.google.com/drive/folders/1Z94KlXuJHFIpPquMA0Ugfhc9iCFGl-T-?usp=sharing) , or read the [architecture document](capstone/architecture-document.pdf) (8 pages) or the [slides](capstone/walkthrough-slides.pdf).
+**Short on time?** Watch the [demo video](https://drive.google.com/drive/folders/1Z94KlXuJHFIpPquMA0Ugfhc9iCFGl-T-?usp=sharing), or read the [architecture document](capstone/architecture-document.pdf) (8 pages) or the [slides](capstone/walkthrough-slides.pdf).
 
 ## The design in five decisions
 
