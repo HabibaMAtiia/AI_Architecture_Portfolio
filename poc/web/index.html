@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawaj</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/web/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#store"><span>Rawaj</span><span lang="ar" dir="rtl">رواج</span></a>
+  <nav aria-label="Views">
+    <a href="#store">Store</a>
+    <a href="#team">Team view</a>
+    <a href="#tests">Test results</a>
+  </nav>
+  <label class="who">Signed in as <select id="customer"></select></label>
+</header>
+<p id="problem" class="problem" hidden></p>
+
+<main id="main">
+  <section id="store" class="view">
+    <div class="hero">
+      <div class="say">
+        <div class="pitch">
+          <h1>You can’t smell a perfume through a screen. You can say what you like.</h1>
+          <p class="lead">Tell the assistant what you enjoy and it finds scents that are in stock and in your budget. It also answers questions about returns, delivery and your orders.</p>
+        </div>
+        <div class="talk" id="talk-store"></div>
+      </div>
+      <div class="stage">
+        <img id="hero-picture" src="/web/img/hero.jpg" width="1200" height="1500" alt="A lit incense burner beside three Rawaj perfumes">
+        <div class="table" id="table" hidden aria-label="Products from the last reply"></div>
+      </div>
+    </div>
+    <section class="collection" aria-labelledby="collection-title">
+      <h2 id="collection-title">The collection</h2>
+      <div class="shelf" id="shelf"></div>
+    </section>
+    <dialog id="product" aria-labelledby="product-name"></dialog>
+  </section>
+
+  <section id="team" class="view" hidden>
+    <div class="desk">
+      <div class="talk" id="talk-team"></div>
+      <div class="made">
+        <h2>How the last reply was made</h2>
+        <div id="trace"></div>
+      </div>
+      <div class="side">
+        <section><h2>What it remembers</h2><div id="card"></div></section>
+        <section><h2>Switch something off</h2>
+          <p class="hint">Then ask again and watch the fallback.</p>
+          <label class="switch"><input type="checkbox" data-part="answer"><span>Answer model</span></label>
+          <label class="switch"><input type="checkbox" data-part="search"><span>Document search</span></label>
+          <label class="switch"><input type="checkbox" data-part="all"><span>All models</span></label>
+        </section>
+        <section><h2>Agent inbox</h2><div id="inbox"></div></section>
+      </div>
+    </div>
+    <section class="log"><h2>Saved turns</h2>
+      <p class="hint">Sources are stored with every turn. The customer never sees them.</p>
+      <div class="scroll" id="turns"></div></section>
+  </section>
+
+  <section id="tests" class="view" hidden>
+    <div class="tests"><h1 id="tests-title">Test results</h1><p class="lead" id="tests-lead"></p>
+      <div class="scroll" id="cases"></div>
+      <div id="search-results" hidden><h2>How well search finds the right clause</h2>
+        <p class="lead">The same questions, searched three ways. The answer model reads the top 5, so that column matters most.</p>
+        <div class="scroll" id="search-table"></div></div></div>
+  </section>
+</main>
+<footer>Rawaj is a fictional brand. Its customers, orders, products and prices are made up.</footer>
+
+<template id="talk">
+  <div class="thread" role="log" aria-live="polite" aria-label="Chat"></div>
+  <form class="ask">
+    <label class="sr" for="message">Message to the assistant</label>
+    <input id="message" autocomplete="off" maxlength="1000" dir="auto" placeholder="Ask about a scent, a policy or an order">
+    <button>Ask</button>
+  </form>
+  <div class="starters"></div>
+</template>
+<script src="/web/site.js"></script>
+</body>
+</html>

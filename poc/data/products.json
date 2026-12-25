@@ -1,0 +1,341 @@
+[
+ {
+  "id": "P-101",
+  "name": "Layali Cambodian Oud Oil",
+  "type": "oud oil",
+  "family": "oud",
+  "notes": [
+   "cambodian oud",
+   "leather",
+   "honey"
+  ],
+  "strength": 5,
+  "price_sar": 420,
+  "stock": 8,
+  "recipient": "any",
+  "occasion": "evening",
+  "description": "A deep, sweet Cambodian oud oil with a leathery finish."
+ },
+ {
+  "id": "P-102",
+  "name": "Najd Oud Oil",
+  "type": "oud oil",
+  "family": "oud",
+  "notes": [
+   "indian oud",
+   "smoke",
+   "saffron"
+  ],
+  "strength": 5,
+  "price_sar": 560,
+  "stock": 3,
+  "recipient": "men",
+  "occasion": "formal",
+  "description": "A bold, smoky oud oil for collectors."
+ },
+ {
+  "id": "P-103",
+  "name": "Sadu Oud Eau de Parfum",
+  "type": "perfume",
+  "family": "oud",
+  "notes": [
+   "oud",
+   "amber",
+   "vanilla"
+  ],
+  "strength": 4,
+  "price_sar": 340,
+  "stock": 15,
+  "recipient": "any",
+  "occasion": "evening",
+  "description": "Oud softened with amber and vanilla."
+ },
+ {
+  "id": "P-104",
+  "name": "Diriyah Limited Edition",
+  "type": "perfume",
+  "family": "oud",
+  "notes": [
+   "oud",
+   "rose",
+   "saffron"
+  ],
+  "strength": 5,
+  "price_sar": 780,
+  "stock": 0,
+  "recipient": "any",
+  "occasion": "formal",
+  "description": "Limited edition oud and rose. Numbered bottles."
+ },
+ {
+  "id": "P-201",
+  "name": "Arz Cedar",
+  "type": "perfume",
+  "family": "woody",
+  "notes": [
+   "cedar",
+   "sandalwood",
+   "vetiver"
+  ],
+  "strength": 3,
+  "price_sar": 240,
+  "stock": 22,
+  "recipient": "men",
+  "occasion": "daily",
+  "description": "A dry, clean cedar. Woody without any oud."
+ },
+ {
+  "id": "P-202",
+  "name": "Sandal Hail",
+  "type": "perfume",
+  "family": "woody",
+  "notes": [
+   "sandalwood",
+   "fig",
+   "cardamom"
+  ],
+  "strength": 2,
+  "price_sar": 265,
+  "stock": 18,
+  "recipient": "any",
+  "occasion": "daily",
+  "description": "Creamy sandalwood with a light fig note."
+ },
+ {
+  "id": "P-203",
+  "name": "Ghada Woods",
+  "type": "perfume",
+  "family": "woody",
+  "notes": [
+   "cedar",
+   "white musk",
+   "bergamot"
+  ],
+  "strength": 2,
+  "price_sar": 195,
+  "stock": 30,
+  "recipient": "any",
+  "occasion": "daily",
+  "description": "Light cedar wrapped in soft white musk."
+ },
+ {
+  "id": "P-204",
+  "name": "Ratba Evening",
+  "type": "perfume",
+  "family": "woody",
+  "notes": [
+   "sandalwood",
+   "tonka",
+   "tobacco"
+  ],
+  "strength": 4,
+  "price_sar": 310,
+  "stock": 9,
+  "recipient": "men",
+  "occasion": "evening",
+  "description": "Warm sandalwood and tobacco for cold evenings."
+ },
+ {
+  "id": "P-301",
+  "name": "Taif Rose",
+  "type": "perfume",
+  "family": "floral",
+  "notes": [
+   "taif rose",
+   "lychee",
+   "peony"
+  ],
+  "strength": 3,
+  "price_sar": 290,
+  "stock": 14,
+  "recipient": "women",
+  "occasion": "daily",
+  "description": "A bright rose from the hills of Taif."
+ },
+ {
+  "id": "P-302",
+  "name": "Full Jasmine",
+  "type": "perfume",
+  "family": "floral",
+  "notes": [
+   "jasmine",
+   "orange blossom",
+   "green tea"
+  ],
+  "strength": 2,
+  "price_sar": 210,
+  "stock": 25,
+  "recipient": "women",
+  "occasion": "daily",
+  "description": "Fresh jasmine with a green tea opening."
+ },
+ {
+  "id": "P-303",
+  "name": "Ward and Oud",
+  "type": "perfume",
+  "family": "floral",
+  "notes": [
+   "taif rose",
+   "oud",
+   "patchouli"
+  ],
+  "strength": 4,
+  "price_sar": 360,
+  "stock": 11,
+  "recipient": "any",
+  "occasion": "evening",
+  "description": "Rose first, with oud in the background."
+ },
+ {
+  "id": "P-401",
+  "name": "White Musk",
+  "type": "perfume",
+  "family": "musky",
+  "notes": [
+   "white musk",
+   "iris",
+   "cotton"
+  ],
+  "strength": 1,
+  "price_sar": 160,
+  "stock": 60,
+  "recipient": "any",
+  "occasion": "daily",
+  "description": "Our best seller. Clean, soft and close to the skin."
+ },
+ {
+  "id": "P-402",
+  "name": "Musk Tahara",
+  "type": "perfume oil",
+  "family": "musky",
+  "notes": [
+   "musk",
+   "powder"
+  ],
+  "strength": 2,
+  "price_sar": 95,
+  "stock": 45,
+  "recipient": "women",
+  "occasion": "daily",
+  "description": "A soft powdery musk oil."
+ },
+ {
+  "id": "P-501",
+  "name": "Asir Breeze",
+  "type": "perfume",
+  "family": "fresh",
+  "notes": [
+   "lemon",
+   "mint",
+   "juniper"
+  ],
+  "strength": 2,
+  "price_sar": 180,
+  "stock": 28,
+  "recipient": "any",
+  "occasion": "daily",
+  "description": "Mountain air: lemon, mint and juniper."
+ },
+ {
+  "id": "P-502",
+  "name": "Red Sea Citrus",
+  "type": "perfume",
+  "family": "fresh",
+  "notes": [
+   "grapefruit",
+   "sea salt",
+   "ginger"
+  ],
+  "strength": 2,
+  "price_sar": 205,
+  "stock": 0,
+  "recipient": "any",
+  "occasion": "daily",
+  "description": "Salty citrus for hot days."
+ },
+ {
+  "id": "P-601",
+  "name": "Majlis Maamoul",
+  "type": "bakhoor",
+  "family": "oud",
+  "notes": [
+   "oud",
+   "amber",
+   "rose"
+  ],
+  "strength": 4,
+  "price_sar": 130,
+  "stock": 40,
+  "recipient": "any",
+  "occasion": "gatherings",
+  "description": "Pressed maamoul discs that burn slowly through a long gathering."
+ },
+ {
+  "id": "P-602",
+  "name": "Bayt Mabthooth",
+  "type": "bakhoor",
+  "family": "oud",
+  "notes": [
+   "oud",
+   "musk",
+   "sandalwood"
+  ],
+  "strength": 5,
+  "price_sar": 110,
+  "stock": 35,
+  "recipient": "any",
+  "occasion": "home",
+  "description": "Loose mabthooth with a strong scent in minutes."
+ },
+ {
+  "id": "P-603",
+  "name": "Light Sandal Maamoul",
+  "type": "bakhoor",
+  "family": "woody",
+  "notes": [
+   "sandalwood",
+   "vanilla"
+  ],
+  "strength": 2,
+  "price_sar": 90,
+  "stock": 26,
+  "recipient": "any",
+  "occasion": "home",
+  "description": "A light maamoul with no oud, for small rooms."
+ },
+ {
+  "id": "P-701",
+  "name": "Eid Gift Set",
+  "type": "gift set",
+  "family": "oud",
+  "notes": [
+   "oud",
+   "rose",
+   "amber"
+  ],
+  "strength": 4,
+  "price_sar": 450,
+  "stock": 12,
+  "recipient": "any",
+  "occasion": "gift",
+  "description": "Oud perfume, rose oil and bakhoor in a gift box."
+ },
+ {
+  "id": "P-702",
+  "name": "Discovery Set",
+  "type": "gift set",
+  "family": "mixed",
+  "notes": [
+   "cedar",
+   "rose",
+   "citrus",
+   "oud"
+  ],
+  "strength": 2,
+  "price_sar": 120,
+  "stock": 50,
+  "recipient": "any",
+  "occasion": "gift",
+  "description": "Six 2 ml samples to try at home before choosing a bottle."
+ }
+]

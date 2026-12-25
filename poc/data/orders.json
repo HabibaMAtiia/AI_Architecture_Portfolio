@@ -1,0 +1,59 @@
+{
+ "customers": [
+  {
+   "id": "C-1001",
+   "name": "Sara"
+  },
+  {
+   "id": "C-1002",
+   "name": "Omar"
+  }
+ ],
+ "orders": [
+  {
+   "id": "RW-1042",
+   "customer_id": "C-1001",
+   "items": [
+    "P-401"
+   ],
+   "status": "out for delivery",
+   "expected": "today",
+   "delivered_days_ago": null,
+   "opened": false
+  },
+  {
+   "id": "RW-1031",
+   "customer_id": "C-1001",
+   "items": [
+    "P-301"
+   ],
+   "status": "delivered",
+   "expected": null,
+   "delivered_days_ago": 5,
+   "opened": false
+  },
+  {
+   "id": "RW-1007",
+   "customer_id": "C-1001",
+   "items": [
+    "P-103"
+   ],
+   "status": "delivered",
+   "expected": null,
+   "delivered_days_ago": 40,
+   "opened": false
+  },
+  {
+   "id": "RW-1050",
+   "customer_id": "C-1002",
+   "items": [
+    "P-201",
+    "P-601"
+   ],
+   "status": "preparing",
+   "expected": "in 2 days",
+   "delivered_days_ago": null,
+   "opened": false
+  }
+ ]
+}
