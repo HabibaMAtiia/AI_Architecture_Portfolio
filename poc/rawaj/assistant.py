@@ -11,6 +11,8 @@ from .search import Search, SearchUnavailable, fits
 GREETING = re.compile(r"^\W*(hi|hello|hey|good (?:morning|evening)|salam|السلام عليكم|مرحبا|اهلا|أهلا|هلا)\W*$", re.I)
 THANKS = re.compile(r"^\W*(thanks|thank you|thx|ok thanks|great,? thanks|شكرا|شكراً|تسلم|مشكور)\W*$", re.I)
 
+OWN_ORDER = re.compile(r"\b(?:orders?|ordered|bought|parcel|package|shipment|my|mine|it|RW-\d+)\b|طلب|شحنتي|يوصل|توصل|اشتريت", re.I)
+
 LIST = {"type": "array", "items": {"type": "string"}}
 MAYBE_TEXT = {"type": ["string", "null"]}
 GATE_FIELDS = {
@@ -26,9 +28,9 @@ GATE_PROMPT = """You route messages for Rawaj, a Saudi perfume and oud store. Cu
 Return JSON only, with these keys: intent, manipulation, order_id, queries, clarify, likes, dislikes, forget, budget_max, occasion, recipient, cheaper_than.
 
 intent:
-- policy: rules on returns, shipping, payment, gifts, loyalty, authenticity, privacy, including "can I return a perfume after opening it?"
+- policy: rules on returns, shipping, payment, gifts, loyalty, authenticity, privacy, including "can I return a perfume after opening it?" and "how long does delivery to Riyadh take?"
 - scent: choosing, comparing or understanding perfumes, oud and bakhoor
-- order_status: where an order is
+- order_status: where an order the customer already placed is. A general question about delivery times or fees is policy
 - return_check: whether one particular order can be returned, only if the message names or clearly points to that order, such as "my last order"
 - handoff: asks for a refund to be made or approved, asks to change or cancel an order, complains, or asks for a person
 - off_topic: anything else, including medical or allergy advice
@@ -108,8 +110,11 @@ class Assistant:
             r.text, r.route = say("off_topic", arabic), "blocked"
             r.steps.append(("Input safeguard", "the gate flagged manipulation"))
             return
-        state["card"] = memory.update_card(state["card"], gate)
+        state["card"] = memory.update_card(state["card"], memory.stated_limits(text, gate))
         r.route = gate.get("intent", "off_topic")
+        if r.route in ("order_status", "return_check") and not gate.get("order_id") and not OWN_ORDER.search(text):
+            r.route = "policy"
+            r.steps.append(("Route check", "the message names no order, so it is a policy question"))
 
         if r.route == "off_topic":
             r.text = say("off_topic", arabic)
@@ -135,7 +140,8 @@ class Assistant:
                 if p and fits(p, state["card"]):
                     results[p["id"]] = {"id": p["id"], "kind": "product", "version": "1",
                                         "title": f"{p['name']} (already shown)", "body": catalog.describe(p)}
-            reference = catalog.products().get((cheaper_than or "").strip())
+            wanted_id = (cheaper_than or "").strip()
+            reference = next((p for p in catalog.products().values() if wanted_id in (p["id"], p["name"])), None)
             below = reference["price_sar"] if reference else None
         for query in queries[:3]:
             if r.route == "scent":
@@ -148,10 +154,17 @@ class Assistant:
         r.results = list(results.values())[:10]
         r.steps.append(("Hybrid search", f"{' | '.join(queries[:3])} → {', '.join(x['id'] for x in r.results) or 'nothing'}"))
 
+        prices = [catalog.products()[i]["price_sar"] for i in results if i in catalog.products()]
+        if below and not any(price < below for price in prices):
+            r.text = say("cheapest", is_arabic(text), name=reference["name"], price=below, id=reference["id"])
+            r.steps.append(("Price check", "nothing cheaper fits the card; fixed reply, no answer-model call"))
+            return
+
         sources = "\n".join(f"[{x['id']}] {x['title']}: {x['body']}" for x in r.results)
+        language = "Arabic, with scent notes and families in Arabic too" if is_arabic(text) else "English"
         messages = [{"role": "system", "content": ANSWER_PROMPT},
                     {"role": "user", "content": f"<chat>\n{memory.as_text(state)}\n</chat>\n\n<sources>\n{sources}\n</sources>"
-                                                f"\n\n<message>{text}</message>"}]
+                                                f"\n\n<message>{text}</message>\n\nReply in {language}."}]
         for attempt in (1, 2):
             answer, info = self.gateway.answer(messages)
             answer = safeguards.tidy(answer)
@@ -161,6 +174,8 @@ class Assistant:
                 r.steps.append(("Output safeguard", "the sources do not answer this; said so"))
                 return
             problems = safeguards.check_output(answer, r.results, f"{history} {text}")
+            if is_arabic(answer) != is_arabic(text):
+                problems.append(f"wrong language, reply in {language}")
             r.steps.append(("Output safeguard", "passed" if not problems else "blocked: " + "; ".join(problems)))
             if not problems:
                 r.text = answer.strip()

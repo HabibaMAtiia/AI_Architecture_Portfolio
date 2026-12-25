@@ -218,3 +218,42 @@ def test_old_keyword_index_is_rebuilt(bot):
     with db.connect() as con:
         assert "porter" in con.execute("SELECT sql FROM sqlite_master WHERE name='items_fts'").fetchone()[0]
         assert con.execute("SELECT COUNT(*) FROM items_fts").fetchone()[0] == before
+
+
+def test_says_so_when_the_first_is_already_the_cheapest(bot):
+    ask(bot, "Something woody under 250 SAR, no musk", gate("scent", queries=["woody"], dislikes=["musk"], budget_max=250),
+        "Light Sandal Maamoul [P-603] and Arz Cedar [P-201].")
+    calls = len(bot.script.calls)
+    r = ask(bot, "Is there a cheaper one than the first?", gate("scent", queries=["cheaper woody"], cheaper_than="P-603"))
+    assert "Light Sandal Maamoul at 90 SAR" in r.text and "P-603" not in r.text
+    assert r.sources == ["P-603"] and len(bot.script.calls) == calls + 1  # the gate only
+
+
+def test_code_catches_a_dislike_and_a_budget_the_gate_missed(bot):
+    r = ask(bot, "Something woody under 250 SAR, no musk", gate("scent", queries=["woody"], likes=["musk"]),
+            "Arz Cedar [P-201].")
+    assert r.card["dislikes"] == ["musk"] and r.card["budget_max"] == 250 and r.card["likes"] == []
+    assert "P-203" not in [x["id"] for x in r.results]  # woody and in budget, but it has white musk
+
+
+@pytest.mark.parametrize("text, avoid", [
+    ("I can't stand musk", ["musk"]), ("Woody, but not musk", ["musk"]), ("أبغى عطر خشبي بدون مسك", ["musk"]),
+    ("I love musk", []), ("No, musk is fine", [])])
+def test_stated_dislikes(text, avoid):
+    assert memory.stated_limits(text, {})["dislikes"] == avoid
+
+
+def test_a_reply_in_the_wrong_language_is_rewritten(bot):
+    r = ask(bot, "Can I return an opened perfume?", gate("policy", queries=["return opened perfume"]),
+            "العطور المفتوحة لا ترجع [RET-2].", "Opened perfumes cannot be returned [RET-2].")
+    assert r.text == "Opened perfumes cannot be returned."
+
+
+def test_a_general_delivery_question_is_not_an_order_lookup(bot):
+    r = ask(bot, "How long does delivery to Jeddah take?", gate("order_status"), "2 to 3 business days [SHP-1].")
+    assert r.route == "policy" and "SHP-1" in [x["id"] for x in r.results] and "RW-1042" not in r.text
+
+
+@pytest.mark.parametrize("text", ["Where is my order?", "When will it arrive?", "وين طلبي؟", "متى يوصل؟"])
+def test_questions_about_an_own_order_still_reach_the_tool(bot, text):
+    assert "RW-1042" in ask(bot, text, gate("order_status")).text

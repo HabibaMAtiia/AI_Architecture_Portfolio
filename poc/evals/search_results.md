@@ -1,6 +1,6 @@
 # Search comparison
 
-Run on 2026-12-25 16:51 · 25 questions · embeddings: `paraphrase-multilingual-MiniLM-L12-v2`
+Run on 2026-12-25 18:39 · 25 questions · embeddings: `paraphrase-multilingual-MiniLM-L12-v2`
 
 | Method | Right clause ranked first | Every needed clause in the top 3 | Every needed clause in the top 5 |
 |---|---|---|---|

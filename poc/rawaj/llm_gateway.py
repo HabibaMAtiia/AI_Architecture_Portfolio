@@ -18,7 +18,7 @@ class GroqAdapter:
         self.client = httpx.Client(timeout=40, headers={"Authorization": f"Bearer {api_key}"})
 
     def complete(self, model, messages, schema=None, max_tokens=900):
-        body = {"model": model, "messages": messages, "temperature": 0.2,
+        body = {"model": model, "messages": messages, "temperature": 0 if schema else 0.2,
                 "max_completion_tokens": max_tokens, "reasoning_effort": "low", "include_reasoning": False}
         if schema:
             body["response_format"] = {"type": "json_schema", "json_schema": {

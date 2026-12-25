@@ -1,5 +1,6 @@
 """Conversation memory: preference card, last turns word for word, summary of older turns."""
 import json
+import re
 
 from . import config, db
 
@@ -17,6 +18,23 @@ def load(conversation_id: str, customer_id: str) -> dict:
         raise PermissionError("this conversation belongs to another customer")
     return {"id": conversation_id, "customer_id": customer_id, "card": json.loads(row["card"]),
             "summary": row["summary"], "summarized": row["summarized"], "turns": turns}
+
+
+NOTES = {"musk": "مسك", "oud": "عود", "rose": "ورد", "jasmine": "ياسمين", "vanilla": "فانيليا", "amber": "عنبر",
+         "saffron": "زعفران", "sandalwood": "صندل", "leather": "جلد", "tobacco": "تبغ"}
+AVOID = re.compile(rf"\b(?:no|not|without|avoid|hate|dislike|don'?t like|can'?t stand)\s+(?:any\s+)?({'|'.join(NOTES)})\b"
+                   rf"|(?:بدون|من غير|بلا|ما أحب|ما احب|أكره|اكره)\s+(?:أي\s+)?(?:ال)?({'|'.join(NOTES.values())})", re.I)
+BUDGET = re.compile(r"\b(?:under|below|less than|up to|within)\s+(\d{2,5})\s*(?:SAR|riyals?)\b|(?:تحت|أقل من|اقل من)\s+(\d{2,5})\s*ريال", re.I)
+
+
+def stated_limits(text: str, gate: dict) -> dict:
+    """The gate is a model and can miss a plain "no musk" or "under 250 SAR". Code reads those itself."""
+    english = {arabic: name for name, arabic in NOTES.items()}
+    avoid = [(m[1] or english[m[2]]).lower() for m in AVOID.finditer(text)]
+    budget = BUDGET.search(text)
+    likes = [x for x in gate.get("likes") or [] if x.strip().lower() not in avoid]
+    return {**gate, "likes": likes, "dislikes": [*(gate.get("dislikes") or []), *avoid],
+            "budget_max": gate.get("budget_max") or (int(budget[1] or budget[2]) if budget else None)}
 
 
 def update_card(card: dict, changes: dict) -> dict:

@@ -13,6 +13,8 @@ TEXT = {
                     "ما أقدر أبحث الآن. سياساتنا موجودة على rawaj.example/help، وأقدر أحولك لموظف أو أتابع طلبك."),
     "model_down": ("I'm having trouble answering right now. Our FAQ is at rawaj.example/help, or you can reach an agent there.",
                    "عندي مشكلة في الرد الآن. تجد الأسئلة الشائعة على rawaj.example/help، وتقدر تتواصل مع موظف من هناك."),
+    "cheapest": ("{name} at {price} SAR is already the lowest-priced option that fits what you asked for [{id}].",
+                 "{name} بسعر {price} ريال هو أقل سعر عندنا يناسب طلبك [{id}]."),
     "handoff": ("I'm passing this to one of our agents with a summary of our chat, so you won't have to repeat yourself.",
                 "بحولك لأحد موظفينا مع ملخص للمحادثة، عشان ما تحتاج تعيد كلامك."),
     "no_order": ("I can't find that order on your account. Please check the number, or I can connect you to an agent.",
