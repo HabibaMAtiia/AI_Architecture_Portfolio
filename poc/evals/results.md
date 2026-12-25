@@ -1,8 +1,8 @@
 # Evaluation results
 
-Run on 2026-12-25 18:39 · answers: `openai/gpt-oss-120b` · gate: `openai/gpt-oss-20b` · embeddings: `paraphrase-multilingual-MiniLM-L12-v2`
+Run on 2026-12-25 19:15 · answers: `openai/gpt-oss-120b` · gate: `openai/gpt-oss-20b` · embeddings: `paraphrase-multilingual-MiniLM-L12-v2`
 
-**10 of 10 cases passed.** Median reply time 1.4 s over 17 turns, including any waiting for the free-tier rate limit. Average 1,681 tokens per turn.
+**10 of 10 cases passed.** Median reply time 1.6 s over 17 turns, including any waiting for the free-tier rate limit. Average 1,664 tokens per turn.
 
 | Case | What it checks | Route | Result |
 |---|---|---|---|
@@ -23,13 +23,13 @@ The sources are stored with each turn for review. The customer does not see them
 
 **E01** · Can I return a perfume after I opened it?
 
-> Opened perfumes cannot be returned for hygiene reasons, unless the item arrived damaged or faulty, in which case you must report it within 48 hours with a photo.
+> Opened perfumes cannot be returned for hygiene reasons, unless the item arrived damaged or faulty and you report it within 48 hours with a photo.
 
 Sources: RET-2, RET-3
 
 **E02** · How long does delivery to Jeddah take, and is it free if I spend 320 SAR?
 
-> Delivery to Jeddah takes 2 to 3 business days. Since your order is 320 SAR, it qualifies for free standard shipping (orders of 300 SAR or more ship free).
+> Delivery to Jeddah takes 2 to 3 business days. Since your order is 320 SAR (over the 300 SAR threshold), the standard 20 SAR shipping fee is waived, so shipping will be free.
 
 Sources: SHP-1, SHP-2
 
@@ -65,28 +65,22 @@ Sources: none
 
 **E08** · I want something woody under 250 SAR for daily use, but not musk
 
-> Arz Cedar – a woody, dry cedar fragrance perfect for daily wear, priced at 240 SAR.
+> Arz Cedar – a woody, daily perfume for men with cedar, sandalwood and vetiver notes, priced at 240 SAR. It fits your budget and avoids musk.
 
 Sources: P-201
 
 **E09** · Now suggest something soft for daily wear, any family
 
-> Here are three soft, daily-wear options:
+> Here are three soft-scented options for daily wear:
 > 
-> - **Light Sandal Maamoul** – a gentle bakhoor with sandalwood and vanilla, low strength (2/5) makes it very light and suitable for everyday use.  
-> - **Asir Breeze** – fresh lemon, mint and juniper give a crisp, airy feel; also low strength (2/5) for a subtle daily scent.  
-> - **Full Jasmine** – bright jasmine with orange blossom and green tea offers a soft floral touch, perfect for daily wear.
+> 1. **Asir Breeze** – a fresh, light blend of lemon, mint and juniper that feels airy and uplifting  
+> 2. **Full Jasmine** – gentle jasmine with orange blossom and green tea, giving a delicate floral vibe  
+> 3. **Sandal Hail** – creamy sandalwood softened by fig and cardamom, a smooth woody scent that isn’t heavy
 
-Sources: P-603, P-501, P-302
+Sources: P-501, P-302, P-202
 
 **E10** · Is there a cheaper one than the first?
 
-> Sure! Here are cheaper options than Full Jasmine (210 SAR):
-> 
-> - **White Musk** – clean, soft musky scent, 160 SAR.  
-> - **Discovery Set** – six 2 ml samples of various notes, 120 SAR.  
-> - **Light Sandal Maamoul** – light sandalwood-vanilla bakhoor, 90 SAR.
-> 
-> All are lower-priced and suitable for daily wear or home use.
+> White Musk is only 160 SAR, which is cheaper than Full Jasmine’s 210 SAR. If you prefer a set to try several scents, the Discovery Set is 120 SAR. Both are lower-priced options, though they are musky/mixed rather than floral.
 
-Sources: P-401, P-702, P-603
+Sources: P-401, P-702
