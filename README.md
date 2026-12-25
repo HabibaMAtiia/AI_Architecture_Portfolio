@@ -29,6 +29,8 @@ The platform is sized for 100,000 customers and about 400 chats a day. Kafka, a 
 | 3. Customer assistant: ingestion and answering | [docs/04](docs/04-rag-pipeline.md) | [RAG paths](diagrams/04-rag-pipeline.png) |
 | 4. Deployment, failure modes and chat memory | [docs/05](docs/05-service-deployment.md) | [C2 deployment](diagrams/05-service-deployment.png) |
 
+Component names are defined in the [glossary](docs/glossary.md).
+
 ## Try it
 
 The [proof of concept](poc/) runs the assistant on a laptop with a free API key. It opens a local site with a store view for the customer and a team view behind it, which shows what each component did for every reply and lets you switch off a model or the search to watch the fallbacks.
